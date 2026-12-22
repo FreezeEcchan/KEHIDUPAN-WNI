@@ -34,6 +34,7 @@ public class MainActivity extends Activity {
             webView.setFocusable(true);
             webView.setFocusableInTouchMode(true);
             webView.requestFocus(View.FOCUS_DOWN);
+            webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
             setContentView(webView);
 
             CookieManager cookieManager = CookieManager.getInstance();
@@ -43,6 +44,10 @@ public class MainActivity extends Activity {
             }
 
             WebSettings settings = webView.getSettings();
+            settings.setUserAgentString(
+                    "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 "
+                            + "(KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
+            );
             settings.setJavaScriptEnabled(true);
             settings.setJavaScriptCanOpenWindowsAutomatically(true);
             settings.setSupportMultipleWindows(true);
